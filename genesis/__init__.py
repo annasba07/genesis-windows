@@ -395,3 +395,16 @@ with open(os.devnull, "w") as stderr, redirect_libc_stderr(stderr):
 
 for name, member in gs_backend.__members__.items():
     globals()[name] = member
+
+# Generative Engine imports (optional - only if dependencies are available)
+try:
+    from .generation import GenerativeEngine, generate
+    from .generation.integration import configure_generative_engine, quick_scene, enhance_scene
+    
+    # Automatically configure generative capabilities if available
+    if _initialized:
+        configure_generative_engine()
+    
+except ImportError:
+    # Generative engine dependencies not available - this is expected if LLM packages aren't installed
+    pass
